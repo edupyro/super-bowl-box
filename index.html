@@ -238,7 +238,7 @@ button{cursor:pointer;border:0;border-radius:10px;min-height:44px;padding:0 16px
 <script src="config.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 {
 const $ = s => document.querySelector(s);
@@ -491,9 +491,11 @@ function authUI() {
 }
 if (cfg && window.firebase) {
   firebase.initializeApp(cfg);
-  ref = firebase.database().ref('pool');
-  ref.on('value', snap => {
-    const v = snap.val(); if (!v || !v.json) { footer(); return }
+  ref = firebase.firestore().doc('pool/state');
+  ref.onSnapshot({includeMetadataChanges: true}, snap => {
+    online = !snap.metadata.fromCache;
+    const v = snap.exists ? snap.data() : null; if (!v || !v.json) { footer(); return }
+    if (remote && v.json === JSON.stringify(remote)) { footer(); return }
     let next; try { next = JSON.parse(v.json) } catch (_) { return }
     remote = next;
     clearTimeout(pubTimer);
@@ -501,7 +503,6 @@ if (cfg && window.firebase) {
     if (replaying) return;
     const prev = getSeen(); V = S; filled = false; render(); catchUp(prev); footer();
   }, err => say('Live feed error: ' + err.message));
-  firebase.database().ref('.info/connected').on('value', s => { online = s.val() === true; footer() });
   firebase.auth().onAuthStateChanged(u => { user = u; authUI() });
 }
 $('#signin').addEventListener('click', () => { if (!ref) { say('Firebase is not set up yet.'); return } firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e => say('Sign-in failed: ' + e.message)) });
@@ -514,7 +515,7 @@ function commit() {
   clearTimeout(pubTimer);
   const out = S;
   pubTimer = setTimeout(() => {
-    ref.set({json: JSON.stringify(out), at: firebase.database.ServerValue.TIMESTAMP, by: user.email})
+    ref.set({json: JSON.stringify(out), at: firebase.firestore.FieldValue.serverTimestamp(), by: user.email})
       .then(() => say('Saved. Every phone is updating.'))
       .catch(e => { say(/permission/i.test(e.message) ? 'This Google account is not allowed to post scores.' : 'Save failed: ' + e.message); if (remote) { S = remote; V = S; render() } });
   }, 350);
