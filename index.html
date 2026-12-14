@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Super Duper Super Bowl Box</title>
+<meta name="claude:search" content="A live Super Bowl squares pool board. A 10 by 10 grid of named boxes, a scoreboard in the two teams' colors, a shrinking prize pot, and a winners feed that celebrates every score change with an animated takeover. The organizer updates the score from an admin panel and everyone watching sees who won what.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/json" id="seed">{"id":"lx-2026","title":"Super Duper Super Bowl Box","sub":"Super Bowl LX","rowTeam":{"name":"Seahawks","c1":"#002244","c2":"#69BE28"},"colTeam":{"name":"Patriots","c1":"#002244","c2":"#C60C30"},"rowGray":[3,9,2,6,1,7,8,4,0,5],"rowYellow":[0,4,7,2,3,8,9,1,6,5],"colGray":[8,3,7,2,4,1,6,5,0,9],"colYellow":[5,7,2,8,0,6,4,9,1,3],"names":["Rob G","Ronnie Giglio","The Dream Team","Peggy McHugh","Roger Gloe","Deirdre Kelly","Rick Calia Jr.","Nancy Lemily","TJ Burke","Rick Calia","Flynn/Stylianos","Mike Cellan","Loida & Brian","Randy Blum","Turk","Ronnie Giglio","The Dream Team","Mean Machine","Lynn Colameo","Roger Gloe","Gerry DiVello","Mean Machine","Randy Blum","Ronnie Giglio","Jack Mosca","Esley Isseks","The Dream Team","Lois Rosenbaum","Nick Simone","Rob G","Knatasha Hunter","The Dream Team","Lynn Colameo","Nick Sferrazza","Pino Marino","John DiVello","Loida & Brian","Flynn/Stylianos","Peggy McHugh","Jeremy Sheldon","CDL","Lisa Lobell","Adriana Raschilla","Rich Berkowitz","Jason Schutte","Christine Licastri","Jeremy Sheldon","Mikey D","Cally Dunnigan","Andrew Marceda","Robert Ellensohn","Rob G","Mikey D","Jason Schutte","Marc Isseks","Cozine & Cartolano","Mike Marceda","Nancy Lemily","Holy Hogan","Michael Rosenblatt","Alex Andrade","Rick Calia","Bryan DiScala","Steve Kampton","Rich Berkowitz","Nick Inglima","Cheryl May","Wendy Reiss","Matt Schwartz","Pino Marino","Jon Leffel","Devon DiVello","Pat Corvetti","Nick Sferrazza","Matt Schwartz","Kerri Speranza","Steve Carpaneto","Rob G","Gina Ellensohn","TJ Burke","Rich Berkowitz","TJ Burke","Rob G","Angel Perez","Greg Cozine","Andy Criss","Steve Kampton","Steve Carpaneto","Isseks Family","Greg Walsh","Jessica Calia","Pete Brideson","Nancy Lemily","Nick Inglima","Knatasha Hunter","Rick Calia Jr.","Joe Mosca","Holy Hogan","TJ Burke","Joe Norton"],"per":500,"pot":10000,"qp":[500,500,500,1000],"q":4,"over":true,"log":[{"r":0,"c":0,"q":1,"t":1},{"r":3,"c":0,"q":1,"t":2},{"r":6,"c":0,"q":2,"t":4},{"r":9,"c":0,"q":2,"t":5},{"r":12,"c":0,"q":3,"t":7},{"r":18,"c":0,"q":4,"t":9},{"r":19,"c":0,"q":4,"t":10},{"r":19,"c":6,"q":4,"t":11},{"r":19,"c":7,"q":4,"t":12},{"r":22,"c":7,"q":4,"t":13},{"r":28,"c":7,"q":4,"t":14},{"r":29,"c":7,"q":4,"t":15},{"r":29,"c":13,"q":4,"t":16}],"ends":[{"k":"Q1","r":3,"c":0,"t":3},{"k":"HALF","r":9,"c":0,"t":6},{"k":"Q3","r":12,"c":0,"t":8},{"k":"FINAL","r":29,"c":13,"t":17}]}</script>
+<style>
+:root{color-scheme:dark;--bg:#06080d;--panel:#0e121a;--line:#222a37;--ink:#f2f4f8;--mute:#9aa3b2;--gold:#ffc83d;--gray:#9ba4b3;--a:#002244;--a2:#69BE28;--aT:#fff;--aX:#69BE28;--b:#002244;--b2:#C60C30;--bT:#fff;--bX:#C60C30}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",sans-serif;font-weight:800;line-height:1.05;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:10px;min-height:44px;padding:0 16px;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:18px;letter-spacing:.02em}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 16px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;align-items:center;gap:12px;padding:14px 0;flex-wrap:wrap}
+.top h1{font-size:22px;letter-spacing:.03em}
+.top .sub{color:var(--mute);font-family:"Barlow Condensed";font-weight:600;font-size:18px}
+.live{margin-left:auto;display:inline-flex;align-items:center;gap:8px;font:700 15px "Barlow Condensed";padding:6px 12px;border-radius:99px;background:#1a0f12;color:#ff5a5f}
+.live i{width:9px;height:9px;border-radius:50%;background:#ff3b3b;animation:blink 1.2s infinite}
+.live.off{background:#161b24;color:var(--mute)}.live.off i{background:var(--mute);animation:none}
+@keyframes blink{50%{opacity:.25}}
+.board{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);border-radius:22px;overflow:hidden;position:relative;box-shadow:0 30px 80px -30px #000}
+.team{padding:26px 28px;display:flex;flex-direction:column;gap:6px;position:relative;overflow:hidden}
+.team.a{background:linear-gradient(135deg,var(--a) 40%,var(--a2));color:var(--aT)}
+.team.b{background:linear-gradient(225deg,var(--b) 40%,var(--b2));color:var(--bT);text-align:right;align-items:flex-end}
+.team::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 22px,rgb(255 255 255 / .05) 22px 24px);pointer-events:none}
+.team .nm{font:800 clamp(22px,3.4vw,40px)/1 "Barlow Condensed";letter-spacing:.04em;text-transform:uppercase}
+.team .pts{font:clamp(76px,13vw,168px)/.9 Anton,sans-serif;letter-spacing:.01em}
+.team .pts.bump{animation:bump .9s cubic-bezier(.2,1.6,.4,1)}
+@keyframes bump{0%{transform:scale(1.35);text-shadow:0 0 40px #fff}100%{transform:none}}
+.team .role{font:600 15px "Barlow Condensed";opacity:.8}
+.mid{background:#05070b;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px 22px;gap:4px;min-width:150px}
+.mid .qt{font:46px/1 Anton;color:var(--gold)}
+.mid small{color:var(--mute);font:600 15px "Barlow Condensed";text-align:center}
+@media(max-width:640px){.team{padding:16px}.mid{min-width:84px;padding:10px}.mid .qt{font-size:30px}}
+</style>
+<header class="wrap">
+  <div class="top"><h1 id="title">Super Duper Super Bowl Box</h1><span class="sub" id="sub"></span><span class="live off" id="live"><i></i><span>Final</span></span></div>
+  <section class="board" aria-label="Scoreboard">
+    <div class="team a"><span class="nm" id="nA"></span><span class="pts" id="sA">0</span><span class="role">Rows</span></div>
+    <div class="mid"><span class="qt" id="qt">Q1</span><small id="qsub"></small></div>
+    <div class="team b"><span class="nm" id="nB"></span><span class="pts" id="sB">0</span><span class="role">Columns</span></div>
+  </section>
+</header>
+
+<style>
+.strip{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;margin:14px auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
+.pot .big{font:clamp(40px,6vw,64px)/1 Anton;color:var(--gold)}
+.pot .row{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
+.meter{height:16px;border-radius:99px;background:#1b2230;margin:14px 0 8px;overflow:hidden}
+.meter b{display:block;height:100%;background:linear-gradient(90deg,#ffb400,var(--gold));border-radius:99px;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.lbl{color:var(--mute);font:600 15px "Barlow Condensed";letter-spacing:.02em}
+.qp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.qp div{background:#141a24;border-radius:12px;padding:10px;border:1px solid var(--line)}
+.qp div.done{border-color:var(--gray);background:#1a202b}
+.qp strong{display:block;font:700 16px "Barlow Condensed";color:var(--gray)}
+.qp span{display:block;font-weight:600;font-size:14px;overflow-wrap:anywhere}
+.qp em{font-style:normal;color:var(--mute);font-size:13px}
+.hold h2{font-size:30px;margin:4px 0 2px;overflow-wrap:anywhere}
+.hold .tag{display:inline-block;font:700 14px "Barlow Condensed";background:var(--gold);color:#1a1200;padding:2px 9px;border-radius:6px}
+.hold .tag.g{background:var(--gray)}
+.hold p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.hold p b{color:var(--ink)}
+.hold .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:12px}
+@media(max-width:820px){.strip{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="wrap strip">
+  <div class="card pot">
+    <div class="row"><div><div class="lbl">Yellow pot left</div><div class="big" id="potLeft">$0</div></div><div class="lbl" id="potSub"></div></div>
+    <div class="meter"><b id="potBar" style="width:0"></b></div>
+    <div class="lbl" id="potNote"></div>
+    <div class="qp" id="qp"></div>
+  </div>
+  <div class="card hold" id="hold"></div>
+</section>
+
+<style>
+.main{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:14px;align-items:start}
+@media(max-width:1000px){.main{grid-template-columns:minmax(0,1fr)}}
+.gridcard{padding:14px}
+.find{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+.find input{flex:1 1 220px;min-height:44px;font-size:16px;background:#141a24;border:1px solid var(--line);border-radius:10px;padding:0 14px}
+.find .lbl{flex:1 1 100%}
+.grid{display:grid;grid-template-columns:30px 30px 30px repeat(10,minmax(68px,1fr));grid-template-rows:32px 30px 30px repeat(10,64px);gap:3px;min-width:780px}
+.grid .band{display:flex;align-items:center;justify-content:center;font:800 18px "Barlow Condensed";letter-spacing:.3em;text-transform:uppercase;border-radius:8px}
+.grid .band.b{grid-column:4/-1;grid-row:1;background:linear-gradient(90deg,var(--b),var(--b2));color:var(--bT)}
+.grid .band.a{grid-row:4/-1;grid-column:1;background:linear-gradient(180deg,var(--a),var(--a2));color:var(--aT);writing-mode:vertical-rl;transform:rotate(180deg)}
+.dg{display:flex;align-items:center;justify-content:center;font:22px Anton;border-radius:6px;transition:.3s}
+.dg.g{background:#2a313d;color:#dfe4ec}.dg.y{background:var(--gold);color:#1a1200}
+.dg.on{box-shadow:0 0 0 3px #fff,0 0 18px var(--gold);transform:scale(1.08)}
+.bx{position:relative;background:#121722;border:1px solid var(--line);border-radius:8px;padding:5px 6px;font-size:13px;line-height:1.15;overflow:hidden;transition:background .4s,box-shadow .4s,transform .3s}
+.bx i{font-style:normal;font-size:10px;color:var(--mute);display:block}
+.bx span{display:block;font-weight:600;overflow-wrap:anywhere}
+.bx em{position:absolute;right:4px;bottom:4px;font:700 13px "Barlow Condensed";font-style:normal;background:var(--gold);color:#1a1200;border-radius:5px;padding:0 5px}
+.bx.won{background:#2a2310;border-color:#6d5513}
+.bx.hot{background:var(--gold);color:#1a1200;box-shadow:0 0 0 2px #fff,0 0 30px 6px rgb(255 200 61 / .7);animation:pulse 1.6s infinite;z-index:2}
+.bx.hot i{color:#5a4200}.bx.hot em{background:#1a1200;color:var(--gold)}
+@keyframes pulse{50%{box-shadow:0 0 0 2px #fff,0 0 46px 14px rgb(255 200 61 / .45)}}
+.bx.gh{box-shadow:inset 0 0 0 2px var(--gray)}
+.bx.na{outline:2px dashed var(--aX);outline-offset:-4px}.bx.nb{outline:2px dashed var(--bX);outline-offset:-4px}
+.bx.spot{transform:scale(1.12);z-index:3;box-shadow:0 0 0 3px #fff}
+.bx.mine{background:#fff;color:#0b0e14;border-color:#fff}.bx.mine i{color:#555}
+.bx.dim{opacity:.35}
+.key{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;color:var(--mute);font-size:14px}
+.key b{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px}
+</style>
+<section class="wrap main">
+  <div class="card gridcard">
+    <div class="find"><input id="q" type="search" placeholder="Find your boxes: type your name" autocomplete="off" aria-label="Find your boxes"><button id="replay" style="background:#1d2431">Replay the game</button><span class="lbl" id="mine"></span></div>
+    <div class="scroll"><div class="grid" id="grid" aria-label="Pool grid"></div></div>
+    <div class="key"><span><b style="background:var(--gold)"></b>Yellow numbers: every score change</span><span><b style="background:#2a313d"></b>Gray numbers: quarter ends</span><span><b style="border:2px dashed var(--aX)"></b><b style="border:2px dashed var(--bX)"></b>In play on the next score</span></div>
+  </div>
+
+<style>
+.side{display:grid;gap:14px}
+.side h3{font-size:22px;margin-bottom:10px}
+.nx{display:grid;gap:6px}
+.nx button{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;background:#141a24;border:1px solid var(--line);font:500 14px Inter;padding:8px 10px;min-height:44px}
+.nx button b{font:700 15px "Barlow Condensed";padding:2px 8px;border-radius:6px;white-space:nowrap}
+.nx button span{overflow-wrap:anywhere;font-weight:600}
+.nx button small{color:var(--mute);font-size:13px}
+.feed{display:grid;gap:8px;max-height:560px;overflow:auto;padding-right:4px}
+.ev{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:10px;align-items:center;background:#121722;border-radius:12px;padding:9px 10px;border-left:4px solid var(--gold)}
+.ev.g{border-left-color:var(--gray)}.ev.f{border-left-color:#fff;background:#1d1a10}
+.ev .sc{font:20px Anton;text-align:center;line-height:1}
+.ev .sc small{display:block;font:600 12px "Barlow Condensed";color:var(--mute);margin-top:3px}
+.ev .w{font-weight:700;overflow-wrap:anywhere}.ev .w small{display:block;font-weight:500;color:var(--mute);font-size:13px}
+.ev .amt{font:700 18px "Barlow Condensed";color:var(--gold)}.ev.g .amt{color:var(--gray)}
+</style>
+  <aside class="side">
+    <div class="card"><h3>Next score wins</h3><div class="nx" id="nx"></div></div>
+    <div class="card"><h3>Every winner so far</h3><div class="feed" id="feed"></div></div>
+  </aside>
+</section>
+
+<style>
+.lower{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px;margin:14px auto 40px}
+@media(max-width:820px){.lower{grid-template-columns:minmax(0,1fr)}}
+.lead{display:grid;gap:7px}
+.lead div{display:grid;grid-template-columns:28px minmax(0,1fr) 70px;gap:10px;align-items:center;font-size:15px}
+.lead .bar{height:24px;border-radius:6px;background:#161c27;position:relative;overflow:hidden}
+.lead .bar b{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,var(--a2),var(--gold));opacity:.85;transition:width 1s}
+.lead .bar span{position:relative;padding:0 8px;line-height:24px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.lead .n{font:20px Anton;color:var(--mute);text-align:center}.lead .m{font:700 18px "Barlow Condensed";text-align:right}
+.rules ol{margin:0;padding-left:20px;color:#cfd5df}.rules li{margin-bottom:8px}
+.rules b{color:var(--ink)}
+.foot{color:var(--mute);font-size:13px;padding-bottom:40px}
+</style>
+<section class="wrap lower">
+  <div class="card"><h3 style="font-size:26px;margin-bottom:14px">Money board</h3><div class="lead" id="lead"></div></div>
+  <div class="card rules"><h3 style="font-size:26px;margin-bottom:14px">How you win</h3><ol id="rules"></ol></div>
+</section>
+<div class="wrap foot" id="foot"></div>
+
+<style>
+#cel{position:fixed;inset:0;z-index:50;display:none;place-items:center;text-align:center;padding:24px;cursor:pointer;overflow:hidden}
+#cel.on{display:grid;animation:fadein .35s}
+#cel .bg{position:absolute;inset:-20%;background:radial-gradient(circle at 50% 45%,var(--cx) 0,var(--cy) 55%,#000 100%);animation:spin 6s linear infinite;opacity:.96}
+@keyframes spin{to{transform:rotate(6deg) scale(1.05)}}
+@keyframes fadein{from{opacity:0}}
+#cel canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#cel .in{position:relative;display:grid;gap:10px;justify-items:center}
+#cel .k{font:800 clamp(28px,6vw,64px)/1 "Barlow Condensed";letter-spacing:.06em;text-transform:uppercase;animation:slam .6s cubic-bezier(.2,1.5,.4,1)}
+#cel .s{font:clamp(54px,12vw,140px)/1 Anton;animation:slam .7s .1s both cubic-bezier(.2,1.5,.4,1)}
+#cel .w{font:800 clamp(34px,7vw,80px)/1 "Barlow Condensed";color:var(--gold);text-shadow:0 4px 30px #000;animation:rise .7s .45s both}
+#cel .m{font:clamp(30px,6vw,64px)/1 Anton;background:var(--gold);color:#1a1200;padding:6px 22px;border-radius:14px;animation:slam .6s .75s both cubic-bezier(.2,1.6,.4,1)}
+#cel .t{color:#ffffffb0;font-size:15px;animation:rise .6s 1s both}
+@keyframes slam{from{transform:scale(2.4);opacity:0}}
+@keyframes rise{from{transform:translateY(30px);opacity:0}}
+</style>
+<div id="cel" role="dialog" aria-live="assertive"><div class="bg"></div><canvas id="fx"></canvas><div class="in"><div class="k" id="cK"></div><div class="s" id="cS"></div><div class="w" id="cW"></div><div class="m" id="cM"></div><div class="t" id="cT"></div></div></div>
+
+<style>
+#adm{position:fixed;right:0;top:0;bottom:0;width:min(420px,100%);background:#0b0f16;border-left:1px solid var(--line);z-index:40;overflow:auto;padding:18px;display:none;box-shadow:-20px 0 60px #000}
+#adm.on{display:block}
+#adm h3{font-size:24px;margin:18px 0 10px}
+#adm .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:8px}
+#adm .row.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+#adm .tn{font:800 18px "Barlow Condensed";margin:10px 0 6px}
+#adm .pa{background:var(--a);color:var(--aT);border:2px solid var(--aX)}
+#adm .pb{background:var(--b);color:var(--bT);border:2px solid var(--bX)}
+#adm .ghost{background:#1d2431}
+#adm .gold{background:var(--gold);color:#1a1200}
+#adm .warn{background:#3a1416;color:#ffb3b3}
+#adm label{display:block;font:600 14px Inter;color:var(--mute);margin:10px 0 4px}
+#adm input,#adm select,#adm textarea{width:100%;min-height:44px;background:#141a24;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:16px}
+#adm input[type=color]{padding:2px;height:44px}
+#adm textarea{min-height:200px;font-size:14px;line-height:1.4}
+#adm .msg{min-height:22px;color:var(--gold);font-weight:600;font-size:14px;margin:8px 0}
+#adm .tm{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 54px 54px;gap:6px;align-items:end}
+#adm .x{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;background:#0b0f16;padding-bottom:6px;z-index:1}
+</style>
+<aside id="adm" aria-label="Pool admin">
+  <div class="x"><h3 style="margin:0">Run the pool</h3><button class="ghost" id="admClose">Close</button></div>
+  <div class="row two" id="authRow"><button class="gold" id="signin">Sign in with Google</button><button class="ghost" id="signout">Sign out</button></div>
+  <div class="lbl" id="who"></div>
+  <div class="msg" id="msg"></div>
+  <div class="tn" id="admA"></div>
+  <div class="row"><button class="pa" data-s="a" data-d="6">TD +6</button><button class="pa" data-s="a" data-d="1">PAT +1</button><button class="pa" data-s="a" data-d="3">FG +3</button><button class="pa" data-s="a" data-d="2">+2</button></div>
+  <div class="tn" id="admB"></div>
+  <div class="row"><button class="pb" data-s="b" data-d="6">TD +6</button><button class="pb" data-s="b" data-d="1">PAT +1</button><button class="pb" data-s="b" data-d="3">FG +3</button><button class="pb" data-s="b" data-d="2">+2</button></div>
+  <div class="row two" style="margin-top:12px"><button class="gold" id="kick">Kickoff 0-0</button><button class="ghost" id="undo">Undo last</button></div>
+  <div class="row two"><button class="ghost" id="endq">End Q1</button><button class="ghost" id="ot">Start OT</button></div>
+  <div class="row two"><button class="gold" id="fin">Final whistle</button><button class="warn" id="reset">New game</button></div>
+
+  <h3>Setup</h3>
+  <label for="fT">Pool name</label><input id="fT">
+  <label for="fS">Game line</label><input id="fS" placeholder="Super Bowl LXI">
+  <div class="tn">Row team</div>
+  <div class="tm"><select id="pA" aria-label="Row team preset"></select><input id="tA" aria-label="Row team name"><input type="color" id="cA1" aria-label="Row team main color"><input type="color" id="cA2" aria-label="Row team second color"></div>
+  <div class="tn">Column team</div>
+  <div class="tm"><select id="pB" aria-label="Column team preset"></select><input id="tB" aria-label="Column team name"><input type="color" id="cB1" aria-label="Column team main color"><input type="color" id="cB2" aria-label="Column team second color"></div>
+  <label for="dCG">Column gray digits (left to right)</label><input id="dCG" inputmode="numeric">
+  <label for="dCY">Column yellow digits</label><input id="dCY" inputmode="numeric">
+  <label for="dRG">Row gray digits (top to bottom)</label><input id="dRG" inputmode="numeric">
+  <label for="dRY">Row yellow digits</label><input id="dRY" inputmode="numeric">
+  <button class="ghost" id="draw" style="margin-top:8px;width:100%">Draw new numbers</button>
+  <label for="fN">Box names, one per line, 1 to 100</label><textarea id="fN"></textarea>
+  <div class="row two"><div><label for="fP">Per score change</label><input id="fP" inputmode="numeric"></div><div><label for="fY">Yellow pot</label><input id="fY" inputmode="numeric"></div></div>
+  <label for="fQ">Gray prizes: Q1, Half, Q3, Final</label><input id="fQ">
+  <button class="gold" id="save" style="margin-top:12px;width:100%">Save setup</button>
+  <p class="lbl" style="margin-top:14px">Every change goes out live. Phones update in a second or two, no refresh needed.</p>
+</aside>
+
+<script src="config.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money = n => '$' + Math.round(n).toLocaleString('en-US');
+let S = JSON.parse($('#seed').textContent);
+let V = S;
+const TEAMS = {"Cardinals":["#97233F","#FFB612"],"Falcons":["#A71930","#000000"],"Ravens":["#241773","#9E7C0C"],"Bills":["#00338D","#C60C30"],"Panthers":["#0085CA","#101820"],"Bears":["#0B162A","#C83803"],"Bengals":["#FB4F14","#000000"],"Browns":["#311D00","#FF3C00"],"Cowboys":["#003594","#869397"],"Broncos":["#FB4F14","#002244"],"Lions":["#0076B6","#B0B7BC"],"Packers":["#203731","#FFB612"],"Texans":["#03202F","#A71930"],"Colts":["#002C5F","#A2AAAD"],"Jaguars":["#006778","#D7A22A"],"Chiefs":["#E31837","#FFB81C"],"Raiders":["#000000","#A5ACAF"],"Chargers":["#0080C6","#FFC20E"],"Rams":["#003594","#FFA300"],"Dolphins":["#008E97","#FC4C02"],"Vikings":["#4F2683","#FFC62F"],"Patriots":["#002244","#C60C30"],"Saints":["#D3BC8D","#101820"],"Giants":["#0B2265","#A71930"],"Jets":["#125740","#FFFFFF"],"Eagles":["#004C54","#A5ACAD"],"Steelers":["#FFB612","#101820"],"49ers":["#AA0000","#B3995D"],"Seahawks":["#002244","#69BE28"],"Buccaneers":["#D50A0A","#34302B"],"Titans":["#0C2340","#4B92DB"],"Commanders":["#5A1414","#FFB612"]};
+const QN = ['Pregame','Q1','Q2','Q3','Q4','OT'];
+const ENDK = {1:'Q1',2:'HALF',3:'Q3'};
+const ENDNAME = {Q1:'End of Q1',HALF:'Halftime',Q3:'End of Q3',FINAL:'Final'};
+const lum = h => { const n = parseInt(h.slice(1),16), f = v => { v /= 255; return v < .04 ? v/12.92 : ((v+.055)/1.055)**2.4 }; return .2126*f(n>>16)+.7152*f(n>>8&255)+.0722*f(n&255) };
+const vivid = (c1,c2) => { const l1 = lum(c1), l2 = lum(c2); const pick = l1 > l2 ? c1 : c2; return lum(pick) < .05 ? '#ffffff' : pick };
+
+function boxOf(r, c, kind) {
+  const R = S[kind === 'y' ? 'rowYellow' : 'rowGray'], C = S[kind === 'y' ? 'colYellow' : 'colGray'];
+  const i = R.indexOf(r % 10), j = C.indexOf(c % 10);
+  return i < 0 || j < 0 ? -1 : i * 10 + j;
+}
+const nameOf = b => b < 0 ? 'Nobody' : ((S.names[b] || '').trim() || 'Box ' + (b + 1));
+const playLabel = (d, team) => { const t = team === 'a' ? S.rowTeam.name : S.colTeam.name; return ({1:'Extra point',2:'Two points',3:'Field goal',6:'Touchdown',7:'Touchdown',8:'Touchdown'}[d] || '+' + d) + ' ' + t };
+
+function calc() {
+  const max = Math.floor(S.pot / S.per);
+  const ch = V.log.map((e, k) => {
+    const p = V.log[k - 1], dr = p ? e.r - p.r : 0, dc = p ? e.c - p.c : 0;
+    return {...e, type:'y', k, box: boxOf(e.r, e.c, 'y'), amt: k < max ? S.per : 0, team: dr ? 'a' : dc ? 'b' : '', d: dr || dc};
+  });
+  const paid = S.per * Math.min(ch.length, max);
+  const left = Math.max(0, S.pot - paid);
+  const ends = V.ends.map(e => ({...e, type:'g', box: boxOf(e.r, e.c, 'g'), amt: S.qp[{Q1:0,HALF:1,Q3:2,FINAL:3}[e.k]] || 0}));
+  const last = V.log[V.log.length - 1] || {r:0, c:0};
+  const fin = V.log.length ? {box: boxOf(last.r, last.c, 'y'), amt: Math.round(left * .8), rbox: boxOf(last.c, last.r, 'y'), ramt: Math.round(left * .2)} : null;
+  const won = {}, tot = {};
+  const add = (b, a) => { if (b < 0 || !a) return; won[b] = (won[b] || 0) + a; const n = nameOf(b); tot[n] = (tot[n] || 0) + a };
+  ch.forEach(x => add(x.box, x.amt)); ends.forEach(x => add(x.box, x.amt));
+  if (V.over && fin) { add(fin.box, fin.amt); add(fin.rbox, fin.ramt) }
+  const events = [...ch, ...ends].sort((x, y) => x.t - y.t);
+  return {ch, ends, paid, left, max, last, fin, won, tot, events};
+}
+
+function theme() {
+  const r = document.documentElement.style, A = S.rowTeam, B = S.colTeam;
+  r.setProperty('--a', A.c1); r.setProperty('--a2', A.c2); r.setProperty('--aT', lum(A.c1) > .45 ? '#0b0e14' : '#fff'); r.setProperty('--aX', vivid(A.c1, A.c2));
+  r.setProperty('--b', B.c1); r.setProperty('--b2', B.c2); r.setProperty('--bT', lum(B.c1) > .45 ? '#0b0e14' : '#fff'); r.setProperty('--bX', vivid(B.c1, B.c2));
+}
+
+let search = '';
+function render() {
+  theme();
+  const K = calc(), L = K.last;
+  $('#title').textContent = S.title; $('#sub').textContent = S.sub || '';
+  $('#nA').textContent = S.rowTeam.name; $('#nB').textContent = S.colTeam.name;
+  if (!counting) { $('#sA').textContent = L.r; $('#sB').textContent = L.c }
+  const live = !V.over && V.log.length;
+  $('#live').className = 'live' + (live ? '' : ' off'); $('#live span').textContent = V.over ? 'Final' : live ? 'Live' : 'Pregame';
+  $('#qt').textContent = V.over ? 'FINAL' : V.log.length ? QN[V.q] : 'Soon';
+  $('#qsub').textContent = K.ch.length + (K.ch.length === 1 ? ' score change' : ' score changes');
+
+  // pot
+  const left = V.over ? 0 : K.left;
+  $('#potLeft').textContent = money(left);
+  $('#potSub').textContent = 'of ' + money(S.pot);
+  $('#potBar').style.width = (left / S.pot * 100) + '%';
+  $('#potNote').textContent = V.over
+    ? 'Pot closed. Final score took ' + money(K.fin.amt) + ', the reverse took ' + money(K.fin.ramt) + '.'
+    : K.ch.length + ' of ' + K.max + ' paying score changes used. At the final whistle, 80% of what is left goes to the final score and 20% to the reverse.';
+  $('#qp').innerHTML = ['Q1','HALF','Q3','FINAL'].map((k, i) => {
+    const e = K.ends.find(x => x.k === k);
+    return `<div class="${e ? 'done' : ''}"><strong>${k === 'HALF' ? 'Half' : k === 'FINAL' ? 'Final' : k} · ${money(S.qp[i])}</strong><span>${e ? esc(nameOf(e.box)) : 'Not yet'}</span>${e ? `<em>${e.r}-${e.c}</em>` : ''}</div>`;
+  }).join('');
+
+  // holder card
+  const yb = V.log.length ? boxOf(L.r, L.c, 'y') : -1, gb = boxOf(L.r, L.c, 'g');
+  const qk = V.q <= 3 ? ENDK[V.q] : 'FINAL', qi = {Q1:0,HALF:1,Q3:2,FINAL:3}[qk];
+  if (V.over && K.fin) {
+    const fe = K.ends.find(x => x.k === 'FINAL');
+    $('#hold').innerHTML = `<span class="tag">Champion</span><h2>${esc(nameOf(K.fin.box))}</h2><p>Final score ${L.r}-${L.c} takes <b>${money(K.fin.amt)}</b> of the pot.</p>
+      <div class="pair"><div><span class="tag">Reverse</span><h2 style="font-size:24px">${esc(nameOf(K.fin.rbox))}</h2><p><b>${money(K.fin.ramt)}</b></p></div>
+      <div><span class="tag g">Gray final</span><h2 style="font-size:24px">${fe ? esc(nameOf(fe.box)) : 'Not set'}</h2><p><b>${money(S.qp[3])}</b></p></div></div>`;
+  } else if (!V.log.length) {
+    $('#hold').innerHTML = `<span class="tag">Kickoff</span><h2>${esc(nameOf(boxOf(0,0,'y')))}</h2><p>Holds 0-0. The opening kick pays <b>${money(S.per)}</b> before anyone scores.</p>`;
+  } else {
+    $('#hold').innerHTML = `<span class="tag">On the box now</span><h2>${esc(nameOf(yb))}</h2>
+      <p>If the game ended right now: <b>${money(K.fin.amt)}</b>. Reverse ${esc(nameOf(K.fin.rbox))} gets <b>${money(K.fin.ramt)}</b>.</p>
+      <div class="pair"><div><span class="tag g">${qk === 'FINAL' ? 'Gray final' : ENDNAME[qk]}</span><h2 style="font-size:24px">${esc(nameOf(gb))}</h2><p>Holding <b>${money(S.qp[qi])}</b></p></div>
+      <div><span class="tag" style="background:#fff">Pot left</span><h2 style="font-size:24px">${money(K.left)}</h2><p>${Math.max(0, K.max - K.ch.length)} paying changes left</p></div></div>`;
+  }
+
+  // what-if
+  const nexts = [];
+  if (!V.over) {
+    const base = V.log.length ? L : null;
+    if (!base) nexts.push({s:'', lbl:'Kickoff', r:0, c:0, box: boxOf(0,0,'y')});
+    else for (const [s, t] of [['a', S.rowTeam.name], ['b', S.colTeam.name]]) for (const [d, w] of [[3,'FG'],[6,'TD'],[1,'PAT'],[2,'+2']]) {
+      const r = base.r + (s === 'a' ? d : 0), c = base.c + (s === 'b' ? d : 0);
+      nexts.push({s, lbl: t + ' ' + w, r, c, box: boxOf(r, c, 'y')});
+    }
+  }
+  $('#nx').innerHTML = nexts.length ? nexts.map(n => `<button data-box="${n.box}"><b style="background:${n.s === 'b' ? 'var(--b)' : 'var(--a)'};color:${n.s === 'b' ? 'var(--bT)' : 'var(--aT)'};box-shadow:inset 0 0 0 2px ${n.s === 'b' ? 'var(--bX)' : 'var(--aX)'}">${esc(n.lbl)}</b><span>${esc(nameOf(n.box))}</span><small>${n.r}-${n.c}</small></button>`).join('')
+    : '<p class="lbl" style="margin:0">Game over. Check the money board.</p>';
+  const na = new Set(nexts.filter(n => n.s !== 'b').map(n => n.box)), nb = new Set(nexts.filter(n => n.s === 'b').map(n => n.box));
+
+  // grid
+  const q = search.toLowerCase().trim();
+  let mine = 0, mineWon = 0;
+  let h = `<div></div><div></div><div></div><div class="band b">${esc(S.colTeam.name)}</div>`;
+  h += '<div></div><div></div><div></div>' + S.colGray.map(d => `<div class="dg g ${d === L.c % 10 && V.log.length ? 'on' : ''}">${d}</div>`).join('');
+  h += '<div></div><div></div><div></div>' + S.colYellow.map(d => `<div class="dg y ${d === L.c % 10 && V.log.length ? 'on' : ''}">${d}</div>`).join('');
+  h += `<div class="band a">${esc(S.rowTeam.name)}</div>`;
+  for (let i = 0; i < 10; i++) {
+    h += `<div class="dg g ${S.rowGray[i] === L.r % 10 && V.log.length ? 'on' : ''}" style="grid-column:2;grid-row:${i + 4}">${S.rowGray[i]}</div><div class="dg y ${S.rowYellow[i] === L.r % 10 && V.log.length ? 'on' : ''}" style="grid-column:3;grid-row:${i + 4}">${S.rowYellow[i]}</div>`;
+    for (let j = 0; j < 10; j++) {
+      const b = i * 10 + j, nm = nameOf(b), w = K.won[b] || 0;
+      const hit = q && nm.toLowerCase().includes(q);
+      if (hit) { mine++; mineWon += w }
+      const cls = ['bx', w ? 'won' : '', b === yb && !V.over ? 'hot' : '', V.over && K.fin && b === K.fin.box ? 'hot' : '', b === gb && V.log.length && !V.over ? 'gh' : '', na.has(b) ? 'na' : '', nb.has(b) ? 'nb' : '', hit ? 'mine' : '', q && !hit ? 'dim' : ''].join(' ');
+      h += `<div class="${cls}" data-b="${b}" style="grid-column:${j + 4};grid-row:${i + 4}"><i>${b + 1}</i><span>${esc(nm)}</span>${w ? `<em>${money(w)}</em>` : ''}</div>`;
+    }
+  }
+  $('#grid').innerHTML = h;
+  $('#mine').textContent = q ? (mine ? `${mine} box${mine > 1 ? 'es' : ''} found · ${money(mineWon)} won so far` : 'No boxes match that name') : '';
+
+  // feed
+  const feed = [];
+  if (V.over && K.fin) {
+    feed.push({cls:'f', sc:`${L.r}-${L.c}`, sm:'Final', w:nameOf(K.fin.box), d:'Final score, 80% of pot', a:K.fin.amt});
+    feed.push({cls:'f', sc:`${L.c}-${L.r}`, sm:'Reverse', w:nameOf(K.fin.rbox), d:'Reverse of the final, 20%', a:K.fin.ramt});
+  }
+  [...K.events].reverse().forEach(e => feed.push(e.type === 'g'
+    ? {cls:'g', sc:`${e.r}-${e.c}`, sm:ENDNAME[e.k], w:nameOf(e.box), d:'Gray numbers', a:e.amt}
+    : {cls:'', sc:`${e.r}-${e.c}`, sm:QN[e.q], w:nameOf(e.box), d:e.k === 0 ? 'Kickoff, 0-0' : playLabel(e.d, e.team), a:e.amt}));
+  $('#feed').innerHTML = feed.length ? feed.map(f => `<div class="ev ${f.cls}"><div class="sc">${f.sc}<small>${esc(f.sm)}</small></div><div class="w">${esc(f.w)}<small>${esc(f.d)}</small></div><div class="amt">${f.a ? money(f.a) : '$0'}</div></div>`).join('')
+    : '<p class="lbl" style="margin:0">Winners land here the moment the game starts.</p>';
+
+  // leaders
+  const tops = Object.entries(K.tot).sort((x, y) => y[1] - x[1]);
+  const mx = tops.length ? tops[0][1] : 1;
+  $('#lead').innerHTML = tops.length ? tops.map(([n, v], i) => `<div><span class="n">${i + 1}</span><span class="bar"><b style="width:${v / mx * 100}%"></b><span>${esc(n)}</span></span><span class="m">${money(v)}</span></div>`).join('')
+    : '<p class="lbl" style="margin:0">No money out yet.</p>';
+
+  $('#rules').innerHTML = `<li><b>Yellow numbers pay every score change.</b> Each change, including 0-0 at kickoff, pays ${money(S.per)} to the box matching the last digit of each team's score. The pot holds ${money(S.pot)}, enough for ${Math.floor(S.pot / S.per)} changes.</li>
+    <li><b>The final score takes 80% of what is left.</b> The reverse of the final score takes 20%. If the pot runs dry, later changes pay nothing.</li>
+    <li><b>Gray numbers pay the quarter ends.</b> Q1 ${money(S.qp[0])}, Half ${money(S.qp[1])}, Q3 ${money(S.qp[2])}, Final ${money(S.qp[3])}.</li>
+    <li><b>Rows are ${esc(S.rowTeam.name)}, columns are ${esc(S.colTeam.name)}.</b> Gray digit first, yellow digit second.</li>`;
+  if (typeof footer === 'function') try { footer() } catch (_) {}
+  if (adminOn) fillAdmin();
+}
+
+// score count-up animation
+let counting = false;
+function countTo(el, from, to) {
+  if (from === to) { el.textContent = to; return }
+  counting = true; const t0 = performance.now(), dur = 900;
+  const step = now => { const p = Math.min(1, (now - t0) / dur); el.textContent = Math.round(from + (to - from) * (1 - (1 - p) ** 3)); if (p < 1) requestAnimationFrame(step); else { counting = false; el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump') } };
+  requestAnimationFrame(step);
+}
+
+// celebration
+const queue = []; let celOn = false, celTimer = 0;
+const fx = $('#fx'), ctx = fx.getContext('2d'); let parts = [];
+function confetti(cols) {
+  fx.width = innerWidth; fx.height = innerHeight;
+  parts = Array.from({length: 170}, () => ({x: innerWidth / 2 + (Math.random() - .5) * 200, y: innerHeight * .45, vx: (Math.random() - .5) * 18, vy: -Math.random() * 18 - 6, r: Math.random() * 7 + 4, c: cols[Math.floor(Math.random() * cols.length)], a: Math.random() * 6, s: (Math.random() - .5) * .3}));
+  const loop = () => { if (!celOn) return; ctx.clearRect(0, 0, fx.width, fx.height);
+    for (const p of parts) { p.vy += .45; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.a += p.s; ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.a); ctx.fillStyle = p.c; ctx.fillRect(-p.r, -p.r / 2.5, p.r * 2, p.r / 1.25); ctx.restore() }
+    requestAnimationFrame(loop) };
+  if (!matchMedia('(prefers-reduced-motion:reduce)').matches) loop();
+}
+function celebrate(e) { queue.push(e); if (!celOn) nextCel() }
+function nextCel() {
+  const e = queue.shift(); const c = $('#cel');
+  if (!e) { celOn = false; c.classList.remove('on'); return }
+  celOn = true;
+  const team = e.team === 'b' ? S.colTeam : S.rowTeam;
+  c.style.setProperty('--cx', e.team === 'b' ? S.colTeam.c2 : e.team === 'a' ? S.rowTeam.c2 : '#3a3f4a');
+  c.style.setProperty('--cy', e.team === 'b' ? S.colTeam.c1 : e.team === 'a' ? S.rowTeam.c1 : '#0b0e14');
+  $('#cK').textContent = e.kick; $('#cS').textContent = e.score; $('#cW').textContent = e.who; $('#cM').textContent = e.amt; $('#cT').textContent = e.note || 'Tap to close';
+  c.classList.remove('on'); void c.offsetWidth; c.classList.add('on');
+  confetti([S.rowTeam.c1, S.rowTeam.c2, S.colTeam.c1, S.colTeam.c2, '#ffc83d', '#ffffff']);
+  clearTimeout(celTimer); celTimer = setTimeout(nextCel, e.ms || 4800);
+}
+$('#cel').addEventListener('click', () => { clearTimeout(celTimer); nextCel() });
+
+function celFor(e, K) {
+  const sc = `${e.r}-${e.c}`, tn = `${S.rowTeam.name} ${e.r}  ·  ${S.colTeam.name} ${e.c}`;
+  if (e.type === 'g') {
+    if (e.k === 'FINAL' && K.fin) return [
+      {kick:'Final', score:`${e.r}-${e.c}`, who:nameOf(K.fin.box), amt:'+' + money(K.fin.amt), note:'Final score takes 80% of the pot', ms:6500},
+      {kick:'The reverse', score:`${e.c}-${e.r}`, who:nameOf(K.fin.rbox), amt:'+' + money(K.fin.ramt), note:'20% of the pot'},
+      {kick:'Gray final', score:`${e.r}-${e.c}`, who:nameOf(e.box), amt:'+' + money(e.amt)}];
+    return [{kick:ENDNAME[e.k], score:`${e.r}-${e.c}`, who:nameOf(e.box), amt:'+' + money(e.amt), note:'Gray numbers'}];
+  }
+  return [{kick: e.k === 0 ? 'Kickoff' : playLabel(e.d, e.team), team:e.team, score:sc, who:nameOf(e.box), amt: e.amt ? '+' + money(e.amt) : 'Pot is empty', note: tn}];
+}
+
+// seen tracking, so every viewer gets the celebration after a reload
+const key = () => 'sbbox:' + S.id;
+const getSeen = () => { try { return JSON.parse(localStorage.getItem(key()) || 'null') } catch (_) { return null } };
+const setSeen = () => { const L = S.log[S.log.length - 1] || {r:0, c:0}; try { localStorage.setItem(key(), JSON.stringify({n: S.log.length + S.ends.length, r: L.r, c: L.c})) } catch (_) {} };
+
+function catchUp(prev) {
+  const K = calc(), n = S.log.length + S.ends.length;
+  if (prev && n > prev.n) {
+    const fresh = K.events.slice(prev.n).slice(-3);
+    countTo($('#sA'), prev.r, K.last.r); countTo($('#sB'), prev.c, K.last.c);
+    fresh.forEach(e => celFor(e, K).forEach(celebrate));
+  }
+  setSeen();
+}
+
+// replay
+let replaying = false;
+$('#replay').addEventListener('click', async () => {
+  if (replaying) { replaying = false; return }
+  const K0 = calc(); if (!K0.events.length) return;
+  replaying = true; $('#replay').textContent = 'Stop replay';
+  const evs = [...S.log.map(x => ({...x, kind:'l'})), ...S.ends.map(x => ({...x, kind:'e'}))].sort((a, b) => a.t - b.t);
+  let pr = 0, pc = 0;
+  for (let i = 1; i <= evs.length && replaying; i++) {
+    const t = evs[i - 1].t, fin = evs[i - 1].k === 'FINAL';
+    V = {...S, log: S.log.filter(x => x.t <= t), ends: S.ends.filter(x => x.t <= t), over: fin && S.over, q: evs[i - 1].q || (evs[i - 1].k === 'Q1' ? 2 : evs[i - 1].k === 'HALF' ? 3 : evs[i - 1].k === 'Q3' ? 4 : 4)};
+    const K = calc();
+    counting = true; render(); counting = false;
+    countTo($('#sA'), pr, K.last.r); countTo($('#sB'), pc, K.last.c); pr = K.last.r; pc = K.last.c;
+    const e = K.events[K.events.length - 1];
+    celFor(e, K).forEach(x => celebrate({...x, ms: 2600}));
+    await new Promise(r => { const w = () => (!celOn || !replaying) ? r() : setTimeout(w, 200); setTimeout(w, 400) });
+    await new Promise(r => setTimeout(r, 500));
+  }
+  replaying = false; V = S; $('#replay').textContent = 'Replay the game'; render();
+});
+
+// search and spotlight
+$('#q').addEventListener('input', e => { search = e.target.value; render() });
+$('#nx').addEventListener('mouseover', e => { const b = e.target.closest('button'); document.querySelectorAll('.bx.spot').forEach(x => x.classList.remove('spot')); if (b) { const el = document.querySelector(`.bx[data-b="${b.dataset.box}"]`); if (el) el.classList.add('spot') } });
+$('#nx').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const el = document.querySelector(`.bx[data-b="${b.dataset.box}"]`); if (el) { el.scrollIntoView({block:'center', inline:'center', behavior:'smooth'}); el.classList.add('spot'); setTimeout(() => el.classList.remove('spot'), 1600) } });
+
+// ---------- admin ----------
+let adminOn = false, pubTimer = 0, ref = null, user = null, remote = null, online = false;
+const say = t => { $('#msg').textContent = t };
+const cfg = window.FIREBASE_CONFIG;
+function footer() {
+  const sample = S.id === 'lx-2026' ? 'Showing last year\'s pool, Super Bowl LX, as a sample. ' : '';
+  $('#foot').textContent = sample + (!ref ? 'Preview mode: not connected to the live scores.' : online ? 'Connected. Scores update live, no refresh needed.' : 'Reconnecting to live scores…');
+}
+function authUI() {
+  $('#signin').style.display = user ? 'none' : ''; $('#signout').style.display = user ? '' : 'none';
+  $('#who').textContent = !ref ? 'Not connected to Firebase yet (config.js is empty).' : user ? 'Signed in as ' + user.email : 'Sign in to post scores.';
+}
+if (cfg && window.firebase) {
+  firebase.initializeApp(cfg);
+  ref = firebase.database().ref('pool');
+  ref.on('value', snap => {
+    const v = snap.val(); if (!v || !v.json) { footer(); return }
+    let next; try { next = JSON.parse(v.json) } catch (_) { return }
+    remote = next;
+    clearTimeout(pubTimer);
+    S = next;
+    if (replaying) return;
+    const prev = getSeen(); V = S; filled = false; render(); catchUp(prev); footer();
+  }, err => say('Live feed error: ' + err.message));
+  firebase.database().ref('.info/connected').on('value', s => { online = s.val() === true; footer() });
+  firebase.auth().onAuthStateChanged(u => { user = u; authUI() });
+}
+$('#signin').addEventListener('click', () => { if (!ref) { say('Firebase is not set up yet.'); return } firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e => say('Sign-in failed: ' + e.message)) });
+$('#signout').addEventListener('click', () => firebase.auth().signOut());
+
+function commit() {
+  if (!ref) { const prev = getSeen(); V = S; render(); catchUp(prev); say('Preview only: not connected to Firebase.'); return }
+  if (!user) { if (remote) S = remote; V = S; render(); say('Sign in first to post scores.'); return }
+  V = S; render(); say('Saving…');
+  clearTimeout(pubTimer);
+  const out = S;
+  pubTimer = setTimeout(() => {
+    ref.set({json: JSON.stringify(out), at: firebase.database.ServerValue.TIMESTAMP, by: user.email})
+      .then(() => say('Saved. Every phone is updating.'))
+      .catch(e => { say(/permission/i.test(e.message) ? 'This Google account is not allowed to post scores.' : 'Save failed: ' + e.message); if (remote) { S = remote; V = S; render() } });
+  }, 350);
+}
+const last = () => S.log[S.log.length - 1];
+function score(side, d) {
+  if (S.over) { say('Game is final. Undo first to change it.'); return }
+  S = structuredClone(S);
+  const t = Date.now();
+  if (!S.log.length) { S.log.push({r:0, c:0, q:1, t: t - 1}); if (!S.q) S.q = 1 }
+  const L = last();
+  S.log.push({r: L.r + (side === 'a' ? d : 0), c: L.c + (side === 'b' ? d : 0), q: S.q || 1, t});
+  commit();
+}
+document.querySelectorAll('#adm [data-s]').forEach(b => b.addEventListener('click', () => score(b.dataset.s, +b.dataset.d)));
+$('#kick').addEventListener('click', () => { if (S.log.length) { say('Already kicked off.'); return } S = structuredClone(S); S.q = 1; S.log.push({r:0, c:0, q:1, t: Date.now()}); commit() });
+$('#endq').addEventListener('click', () => {
+  if (S.over || S.q > 3 || !S.log.length) { say('Use Final whistle to end the game.'); return }
+  S = structuredClone(S); const L = last(); S.ends.push({k: ENDK[S.q], r: L.r, c: L.c, t: Date.now()}); S.q++; commit();
+});
+$('#ot').addEventListener('click', () => { if (S.q !== 4 || S.over) { say('Overtime starts after Q4.'); return } S = structuredClone(S); S.q = 5; commit() });
+$('#fin').addEventListener('click', () => {
+  if (S.over || !S.log.length) { say(S.over ? 'Already final.' : 'Kick off first.'); return }
+  S = structuredClone(S); const L = last(); S.ends.push({k:'FINAL', r: L.r, c: L.c, t: Date.now()}); S.over = true; commit();
+});
+$('#undo').addEventListener('click', () => {
+  S = structuredClone(S);
+  const tl = S.log.length ? S.log[S.log.length - 1].t : -1, te = S.ends.length ? S.ends[S.ends.length - 1].t : -1;
+  if (tl < 0 && te < 0) { say('Nothing to undo.'); return }
+  if (te > tl) { const e = S.ends.pop(); if (e.k === 'FINAL') S.over = false; else S.q = Math.max(1, S.q - 1) }
+  else S.log.pop();
+  try { localStorage.removeItem(key()) } catch (_) {}
+  commit();
+});
+let armed = false;
+$('#reset').addEventListener('click', () => {
+  if (!armed) { armed = true; $('#reset').textContent = 'Tap again to wipe scores'; setTimeout(() => { armed = false; $('#reset').textContent = 'New game' }, 3500); return }
+  armed = false; $('#reset').textContent = 'New game';
+  S = structuredClone(S); S.id = 'g' + Date.now(); S.log = []; S.ends = []; S.q = 0; S.over = false; commit();
+});
+
+const teamOpts = '<option value="">Preset…</option>' + Object.keys(TEAMS).sort().map(n => `<option>${n}</option>`).join('');
+$('#pA').innerHTML = teamOpts; $('#pB').innerHTML = teamOpts;
+for (const s of ['A', 'B']) $('#p' + s).addEventListener('change', e => { const n = e.target.value; if (!TEAMS[n]) return; $('#t' + s).value = n; $('#c' + s + '1').value = TEAMS[n][0].toLowerCase(); $('#c' + s + '2').value = TEAMS[n][1].toLowerCase() });
+let filled = false;
+function fillAdmin() {
+  $('#admA').textContent = S.rowTeam.name + ' (rows)'; $('#admB').textContent = S.colTeam.name + ' (columns)';
+  $('#endq').textContent = S.q <= 3 && S.q >= 1 ? 'End ' + (S.q === 2 ? 'half' : 'Q' + S.q) : 'End quarter';
+  if (filled) return; filled = true;
+  $('#fT').value = S.title; $('#fS').value = S.sub || '';
+  $('#tA').value = S.rowTeam.name; $('#cA1').value = S.rowTeam.c1.toLowerCase(); $('#cA2').value = S.rowTeam.c2.toLowerCase();
+  $('#tB').value = S.colTeam.name; $('#cB1').value = S.colTeam.c1.toLowerCase(); $('#cB2').value = S.colTeam.c2.toLowerCase();
+  $('#dCG').value = S.colGray.join(' '); $('#dCY').value = S.colYellow.join(' '); $('#dRG').value = S.rowGray.join(' '); $('#dRY').value = S.rowYellow.join(' ');
+  $('#fN').value = S.names.join('\n'); $('#fP').value = S.per; $('#fY').value = S.pot; $('#fQ').value = S.qp.join(', ');
+}
+const shuffle = () => { const a = [0,1,2,3,4,5,6,7,8,9]; for (let i = 9; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]] } return a.join(' ') };
+$('#draw').addEventListener('click', () => { ['#dCG', '#dCY', '#dRG', '#dRY'].forEach(s => $(s).value = shuffle()); say('New numbers drawn. Save setup to lock them in.') });
+const digits = s => { const a = (s.match(/\d/g) || []).map(Number); return a.length === 10 && new Set(a).size === 10 ? a : null };
+$('#save').addEventListener('click', () => {
+  const d = ['#dCG', '#dCY', '#dRG', '#dRY'].map(s => digits($(s).value));
+  if (d.some(x => !x)) { say('Each digit line needs 0 through 9, once each.'); return }
+  const names = $('#fN').value.split('\n').map(s => s.trim()).slice(0, 100); while (names.length < 100) names.push('');
+  const per = parseInt($('#fP').value, 10), pot = parseInt($('#fY').value, 10), qp = ($('#fQ').value.match(/\d+/g) || []).map(Number);
+  if (!(per > 0) || !(pot >= per) || qp.length !== 4) { say('Check the prize amounts.'); return }
+  S = structuredClone(S);
+  Object.assign(S, {title: $('#fT').value.trim() || 'Super Bowl Box', sub: $('#fS').value.trim(), colGray: d[0], colYellow: d[1], rowGray: d[2], rowYellow: d[3], names, per, pot, qp,
+    rowTeam: {name: $('#tA').value.trim() || 'Rows', c1: $('#cA1').value, c2: $('#cA2').value}, colTeam: {name: $('#tB').value.trim() || 'Columns', c1: $('#cB1').value, c2: $('#cB2').value}});
+  commit();
+});
+function admin(on) { adminOn = on; $('#adm').classList.toggle('on', on); try { on ? localStorage.setItem('sbbox:admin', '1') : localStorage.removeItem('sbbox:admin') } catch (_) {} if (on) { filled = false; fillAdmin() } }
+$('#admClose').addEventListener('click', () => { admin(false); if (location.hash === '#admin') history.replaceState(null, '', location.pathname + location.search) });
+addEventListener('hashchange', () => { if (location.hash === '#admin') admin(true) });
+let adm0 = false; try { adm0 = localStorage.getItem('sbbox:admin') === '1' } catch (_) {}
+addEventListener('keydown', e => { if (e.key === 'Escape' && celOn) { clearTimeout(celTimer); nextCel() } });
+
+authUI(); footer();
+render();
+if (location.hash === '#admin' || adm0) admin(true);
+catchUp(getSeen());
+}
+</script>
+</body>
+</html>

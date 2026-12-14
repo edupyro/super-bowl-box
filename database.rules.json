@@ -1,0 +1,8 @@
+{
+  "rules": {
+    "pool": {
+      ".read": true,
+      ".write": "auth != null && auth.token.email == 'marcisseks@gmail.com' && auth.token.email_verified == true"
+    }
+  }
+}
