@@ -155,6 +155,10 @@ button{cursor:pointer;border:0;border-radius:10px;min-height:44px;padding:0 16px
 .lead .bar b{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,var(--a2),var(--gold));opacity:.85;transition:width 1s}
 .lead .bar span{position:relative;padding:0 8px;line-height:24px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
 .lead .n{font:20px Anton;color:var(--mute);text-align:center}.lead .m{font:700 18px "Barlow Condensed";text-align:right}
+.lead .why{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:6px;margin:-2px 0 8px}
+.lead .why i{font:600 13px Inter;font-style:normal;padding:3px 8px;border-radius:6px;background:#2a2310;border:1px solid #6d5513;color:#f3e2b0}
+.lead .why i.g{background:#1d222c;border-color:#3d4553;color:#d6dbe3}.lead .why i.f{background:var(--gold);border-color:var(--gold);color:#1a1200}
+.lead .why b{font-weight:800}.lead .why small{opacity:.65;margin-left:6px;font-size:11px}
 .rules ol{margin:0;padding-left:20px;color:#cfd5df}.rules li{margin-bottom:8px}
 .rules b{color:var(--ink)}
 .foot{color:var(--mute);font-size:13px;padding-bottom:40px}
@@ -272,12 +276,13 @@ function calc() {
   const ends = V.ends.map(e => ({...e, type:'g', box: boxOf(e.r, e.c, 'g'), amt: S.qp[{Q1:0,HALF:1,Q3:2,FINAL:3}[e.k]] || 0}));
   const last = V.log[V.log.length - 1] || {r:0, c:0};
   const fin = V.log.length ? {box: boxOf(last.r, last.c, 'y'), amt: Math.round(left * .8), rbox: boxOf(last.c, last.r, 'y'), ramt: Math.round(left * .2)} : null;
-  const won = {}, tot = {};
-  const add = (b, a) => { if (b < 0 || !a) return; won[b] = (won[b] || 0) + a; const n = nameOf(b); tot[n] = (tot[n] || 0) + a };
-  ch.forEach(x => add(x.box, x.amt)); ends.forEach(x => add(x.box, x.amt));
-  if (V.over && fin) { add(fin.box, fin.amt); add(fin.rbox, fin.ramt) }
+  const won = {}, tot = {}, why = {};
+  const add = (b, a, w, g) => { if (b < 0 || !a) return; won[b] = (won[b] || 0) + a; const n = nameOf(b); tot[n] = (tot[n] || 0) + a; (why[n] = why[n] || []).push({w, a, g, box: b}) };
+  ch.forEach(x => add(x.box, x.amt, (x.k === 0 ? 'Kickoff ' : 'Score ') + x.r + '-' + x.c + ' · ' + QN[x.q], 'y'));
+  ends.forEach(x => add(x.box, x.amt, (x.k === 'FINAL' ? 'Gray final ' : ENDNAME[x.k] + ' ') + x.r + '-' + x.c, 'g'));
+  if (V.over && fin) { add(fin.box, fin.amt, 'Final score ' + last.r + '-' + last.c + ' · 80%', 'f'); add(fin.rbox, fin.ramt, 'Reverse ' + last.c + '-' + last.r + ' · 20%', 'f') }
   const events = [...ch, ...ends].sort((x, y) => x.t - y.t);
-  return {ch, ends, paid, left, max, last, fin, won, tot, events};
+  return {ch, ends, paid, left, max, last, fin, won, tot, why, events};
 }
 
 function theme() {
@@ -377,7 +382,7 @@ function render() {
   // leaders
   const tops = Object.entries(K.tot).sort((x, y) => y[1] - x[1]);
   const mx = tops.length ? tops[0][1] : 1;
-  $('#lead').innerHTML = tops.length ? tops.map(([n, v], i) => `<div><span class="n">${i + 1}</span><span class="bar"><b style="width:${v / mx * 100}%"></b><span>${esc(n)}</span></span><span class="m">${money(v)}</span></div>`).join('')
+  $('#lead').innerHTML = tops.length ? tops.map(([n, v], i) => `<div><span class="n">${i + 1}</span><span class="bar"><b style="width:${v / mx * 100}%"></b><span>${esc(n)}</span></span><span class="m">${money(v)}</span><p class="why">${K.why[n].map(x => `<i class="${x.g}">${esc(x.w)} <b>${money(x.a)}</b><small>Box ${x.box + 1}</small></i>`).join('')}</p></div>`).join('')
     : '<p class="lbl" style="margin:0">No money out yet.</p>';
 
   $('#rules').innerHTML = `<li><b>Yellow numbers pay every score change.</b> Each change, including 0-0 at kickoff, pays ${money(S.per)} to the box matching the last digit of each team's score. The pot holds ${money(S.pot)}, enough for ${Math.floor(S.pot / S.per)} changes.</li>
